@@ -19,6 +19,9 @@ use Illuminate\Queue\Attributes\WithoutRelations;
 use Illuminate\Queue\Middleware\WithoutOverlapping;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
+use ProtoneMedia\LaravelFFMpeg\Exceptions\MediaException;
+use ProtoneMedia\LaravelFFMpeg\Stream;
+use ProtoneMedia\LaravelFFMpeg\Support\FFMpeg;
 
 #[Tries(0)]
 #[Backoff(60)]
@@ -40,7 +43,7 @@ class CompilationRefreshClipFileDataJob implements ShouldQueueAfterCommit
     public function middleware(): array
     {
         return [
-            new WithoutOverlapping('CompilationRefreshClipFileDataJob:'.$this->compilation->getKey().':'.$this->clip->getKey())
+            new WithoutOverlapping('CompilationRefreshClipFileDataJob:' . $this->compilation->getKey() . ':' . $this->clip->getKey())
                 ->releaseAfter(30)
                 ->expireAfter(90),
         ];
@@ -58,7 +61,7 @@ class CompilationRefreshClipFileDataJob implements ShouldQueueAfterCommit
         }
 
         $localDisk = $this->compilation->getDisk();
-        $localPath = 'clips/'.$this->clip->getKey().'.mp4';
+        $localPath = 'clips/' . $this->clip->getKey() . '.mp4';
 
         if (! $localDisk->exists($localPath)) {
             Log::warning('Local file is missing for CompilationClip', [
@@ -70,9 +73,41 @@ class CompilationRefreshClipFileDataJob implements ShouldQueueAfterCommit
             return;
         }
 
-        // TODO: duration and other data via ffprobe
-        $this->compilation->clips()->updateExistingPivot($this->clip->getKey(), [
-            'file_size' => $localDisk->size($localPath),
-        ]);
+        $updateAttributes = [
+            'file_size' => $localDisk->size($localPath)
+        ];
+
+        try {
+            $clip = FFMpeg::disk($localDisk)->open($localPath);
+            $clipProbe = $clip->probe();
+            $videoStream = $clipProbe->video();
+
+            $updateAttributes['file_duration'] = (int) floor($clipProbe->duration());
+
+            $metaData = [
+                "codec" => $videoStream->codec(),
+                "bitrate" => $videoStream->bitrate(),
+                "width" => $videoStream->width(),
+                "height" => $videoStream->height(),
+                "frame_rate" => $videoStream->frameRate(),
+                "audio" => [],
+            ];
+
+            $clipProbe->audioStreams()->each(function (Stream $audioStream) use (&$metaData): void {
+                $metaData["audio"][] = [
+                    "audio_codec" => $audioStream->codec(),
+                    "sample_rate" => $audioStream->sampleRate(),
+                    "channels" => $audioStream->channels(),
+                    "bit_rate" => $audioStream->bitrate(),
+                ];
+            });
+
+            $updateAttributes['file_metadata'] = $metaData;
+        } catch (MediaException $e) {
+            report($e);
+        }
+
+
+        $this->compilation->clips()->updateExistingPivot($this->clip->getKey(), $updateAttributes);
     }
 }
