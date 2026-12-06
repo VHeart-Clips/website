@@ -23,14 +23,14 @@
         "@types/alpinejs__intersect": "^3.13.4",
         "@types/async-alpine": "^2.0.0",
         "@types/node": "^25.9.3",
-        "concurrently": "^10.0.7",
+        "concurrently": "^10.1.0",
         "eslint": "^9.39.4",
-        "eslint-config-prettier": "^10.1.8",
-        "prettier": "^3.10.1",
+        "eslint-config-prettier": "^10.1.9",
+        "prettier": "^3.10.2",
         "prettier-plugin-organize-imports": "^4.3.0",
         "prettier-plugin-tailwindcss": "^0.8.1",
         "tailwindcss": "^4.1.18",
-        "typescript-eslint": "^8.73.0"
+        "typescript-eslint": "^8.74.0"
     },
     "dependencies": {
         "@alpinejs/anchor": "^3.17.6",
