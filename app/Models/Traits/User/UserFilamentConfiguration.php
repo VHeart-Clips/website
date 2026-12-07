@@ -42,7 +42,7 @@ trait UserFilamentConfiguration
                 ->circular(),
             Split::make([
                 TextColumn::make("{$name}.name")
-                    ->icon(fn(Model $record) => ($record->$name instanceof Broadcaster) ? LucideIcon::Radio : LucideIcon::User),
+                    ->icon(fn(Model $record): \App\Enums\Filament\LucideIcon => ($record->$name instanceof Broadcaster) ? LucideIcon::Radio : LucideIcon::User),
             ]),
         ]);
     }
@@ -67,7 +67,7 @@ trait UserFilamentConfiguration
                             ->hiddenLabel()
                             ->weight('bold')
                             ->size(TextSize::Large)
-                            ->icon(fn(Model $record) => ($record->$name instanceof Broadcaster) ? LucideIcon::Radio : LucideIcon::User),
+                            ->icon(fn(Model $record): \App\Enums\Filament\LucideIcon => ($record->$name instanceof Broadcaster) ? LucideIcon::Radio : LucideIcon::User),
 
                         TextEntry::make("{$name}.created_at")
                             ->icon(LucideIcon::Calendar)
