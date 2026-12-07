@@ -73,6 +73,7 @@ class Clip extends Model implements Commentable, HasFilamentInfolistEntry, HasFi
         'total_public_votes',
         'total_votes',
         'total_impressions',
+        'next_refresh_after',
     ];
 
     public static function getFilamentTableColumn(string $name): FilamentTableComponent|FilamentTableColumn
