@@ -21,6 +21,7 @@ use Filament\Tables\Columns\Column as FilamentTableColumn;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\Layout\Component as FilamentTableComponent;
 use Filament\Tables\Columns\Layout\Split;
+use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Collection;
@@ -40,10 +41,10 @@ trait UserFilamentConfiguration
                 )
                 ->imageHeight(30)
                 ->circular(),
-            Split::make([
-                TextColumn::make("{$name}.name")
-                    ->icon(fn(Model $record): LucideIcon => ($record->$name instanceof Broadcaster) ? LucideIcon::Radio : LucideIcon::User),
-            ]),
+            Stack::make([
+                TextColumn::make("{$name}.name"),
+                TextColumn::make("{$name}.type")->color("gray")->getStateUsing(fn(Model $record): String => ($record->$name instanceof Broadcaster) ? "Broadcaster" : "User"),
+            ])->space(0),
         ]);
     }
 
@@ -63,11 +64,18 @@ trait UserFilamentConfiguration
 
                 Grid::make(1)
                     ->schema([
-                        TextEntry::make("{$name}.name")
-                            ->hiddenLabel()
-                            ->weight('bold')
-                            ->size(TextSize::Large)
-                            ->icon(fn(Model $record): LucideIcon => ($record->$name instanceof Broadcaster) ? LucideIcon::Radio : LucideIcon::User),
+                        Grid::make(1)->gap(false)->schema([
+                            TextEntry::make("{$name}.name")
+                                ->hiddenLabel()
+                                ->weight('bold')
+                                ->size(TextSize::Large)
+                                ->icon(LucideIcon::User),
+
+                            TextEntry::make("{$name}.type")
+                                ->hiddenLabel()
+                                ->color("gray")
+                                ->getStateUsing(fn(Model $record): String => ($record->$name instanceof Broadcaster) ? "Broadcaster" : "User")
+                        ]),
 
                         TextEntry::make("{$name}.created_at")
                             ->icon(LucideIcon::Calendar)
