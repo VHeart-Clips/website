@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "anourvalar/eloquent-serialize",
-            "version": "1.3.12",
+            "version": "1.3.13",
             "source": {
                 "type": "git",
                 "url": "https://github.com/AnourValar/eloquent-serialize.git",
-                "reference": "eb46e698efe7e20c311f1f93830111fcdcdabd96"
+                "reference": "b480e14806d7628f7de714a0ec995f087d6ab27e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/AnourValar/eloquent-serialize/zipball/eb46e698efe7e20c311f1f93830111fcdcdabd96",
-                "reference": "eb46e698efe7e20c311f1f93830111fcdcdabd96",
+                "url": "https://api.github.com/repos/AnourValar/eloquent-serialize/zipball/b480e14806d7628f7de714a0ec995f087d6ab27e",
+                "reference": "b480e14806d7628f7de714a0ec995f087d6ab27e",
                 "shasum": ""
             },
             "require": {
@@ -67,9 +67,9 @@
             ],
             "support": {
                 "issues": "https://github.com/AnourValar/eloquent-serialize/issues",
-                "source": "https://github.com/AnourValar/eloquent-serialize/tree/1.3.12"
+                "source": "https://github.com/AnourValar/eloquent-serialize/tree/1.3.13"
             },
-            "time": "2026-09-13T06:25:37+00:00"
+            "time": "2026-12-11T07:40:49+00:00"
         },
         {
             "name": "aws/aws-crt-php",
@@ -2826,16 +2826,16 @@
         },
         {
             "name": "lara-zeus/spatie-translatable",
-            "version": "2.2.2",
+            "version": "2.2.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/lara-zeus/spatie-translatable.git",
-                "reference": "a5740db53ac6340d029924af009155e95c9491a7"
+                "reference": "22d1551eabff8d35ecaa8804b7e51779caf9b01e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/lara-zeus/spatie-translatable/zipball/a5740db53ac6340d029924af009155e95c9491a7",
-                "reference": "a5740db53ac6340d029924af009155e95c9491a7",
+                "url": "https://api.github.com/repos/lara-zeus/spatie-translatable/zipball/22d1551eabff8d35ecaa8804b7e51779caf9b01e",
+                "reference": "22d1551eabff8d35ecaa8804b7e51779caf9b01e",
                 "shasum": ""
             },
             "require": {
@@ -2883,7 +2883,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-27T22:50:21+00:00"
+            "time": "2026-12-07T14:18:10+00:00"
         },
         {
             "name": "laravel/framework",
@@ -3859,16 +3859,16 @@
         },
         {
             "name": "league/csv",
-            "version": "9.30.1",
+            "version": "9.31.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/csv.git",
-                "reference": "1f06e189bb56e5b5ab86b52b5d484ade97b64797"
+                "reference": "e12434c912f478c5f5751ddcdfd2389326bf0aa0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/csv/zipball/1f06e189bb56e5b5ab86b52b5d484ade97b64797",
-                "reference": "1f06e189bb56e5b5ab86b52b5d484ade97b64797",
+                "url": "https://api.github.com/repos/thephpleague/csv/zipball/e12434c912f478c5f5751ddcdfd2389326bf0aa0",
+                "reference": "e12434c912f478c5f5751ddcdfd2389326bf0aa0",
                 "shasum": ""
             },
             "require": {
@@ -3878,15 +3878,15 @@
             "require-dev": {
                 "ext-dom": "*",
                 "ext-xdebug": "*",
-                "friendsofphp/php-cs-fixer": "^3.95.30",
-                "phpbench/phpbench": "^1.7.0",
-                "phpstan/phpstan": "^2.3.6",
-                "phpstan/phpstan-deprecation-rules": "^2.0.5",
-                "phpstan/phpstan-phpunit": "^2.1.2",
-                "phpstan/phpstan-strict-rules": "^2.1.1",
-                "phpunit/phpunit": "^12.5.4 || ^13.4.7",
-                "rector/rector": "^2.8.5",
-                "symfony/var-dumper": "^7.4.0 || ^8.1.10"
+                "friendsofphp/php-cs-fixer": "^3.95.33",
+                "phpbench/phpbench": "^1.7.1",
+                "phpstan/phpstan": "^2.4.0",
+                "phpstan/phpstan-deprecation-rules": "^2.0.7",
+                "phpstan/phpstan-phpunit": "^2.1.7",
+                "phpstan/phpstan-strict-rules": "^2.1.3",
+                "phpunit/phpunit": "^12.5.4 || ^13.5.1",
+                "rector/rector": "^2.9.2",
+                "symfony/var-dumper": "^7.4.0 || ^8.2.0"
             },
             "suggest": {
                 "ext-dom": "Required to use the XMLConverter and the HTMLConverter classes",
@@ -3950,7 +3950,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-30T21:07:12+00:00"
+            "time": "2026-12-09T11:45:52+00:00"
         },
         {
             "name": "league/flysystem",
@@ -4677,16 +4677,16 @@
         },
         {
             "name": "livewire/livewire",
-            "version": "v4.4.11",
+            "version": "v4.4.12",
             "source": {
                 "type": "git",
                 "url": "https://github.com/livewire/livewire.git",
-                "reference": "53f6c77b796cd7eb310300875afa877cfdf86bf5"
+                "reference": "95088069cfd8f648769c4b326395a38b893bf5b0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/livewire/livewire/zipball/53f6c77b796cd7eb310300875afa877cfdf86bf5",
-                "reference": "53f6c77b796cd7eb310300875afa877cfdf86bf5",
+                "url": "https://api.github.com/repos/livewire/livewire/zipball/95088069cfd8f648769c4b326395a38b893bf5b0",
+                "reference": "95088069cfd8f648769c4b326395a38b893bf5b0",
                 "shasum": ""
             },
             "require": {
@@ -4741,7 +4741,7 @@
             "description": "A front-end framework for Laravel.",
             "support": {
                 "issues": "https://github.com/livewire/livewire/issues",
-                "source": "https://github.com/livewire/livewire/tree/v4.4.11"
+                "source": "https://github.com/livewire/livewire/tree/v4.4.12"
             },
             "funding": [
                 {
@@ -4749,20 +4749,20 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-01T16:01:54+00:00"
+            "time": "2026-12-07T16:18:20+00:00"
         },
         {
             "name": "mallardduck/blade-lucide-icons",
-            "version": "2.0.58",
+            "version": "2.0.60",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mallardduck/blade-lucide-icons.git",
-                "reference": "d95cb27bbad1a0c3c4be6ccd1f482a43cba3bbf4"
+                "reference": "583d5746a6c52b3c157bcf9d44cf6906466bcdef"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mallardduck/blade-lucide-icons/zipball/d95cb27bbad1a0c3c4be6ccd1f482a43cba3bbf4",
-                "reference": "d95cb27bbad1a0c3c4be6ccd1f482a43cba3bbf4",
+                "url": "https://api.github.com/repos/mallardduck/blade-lucide-icons/zipball/583d5746a6c52b3c157bcf9d44cf6906466bcdef",
+                "reference": "583d5746a6c52b3c157bcf9d44cf6906466bcdef",
                 "shasum": ""
             },
             "require": {
@@ -4807,9 +4807,9 @@
             ],
             "support": {
                 "issues": "https://github.com/mallardduck/blade-lucide-icons/issues",
-                "source": "https://github.com/mallardduck/blade-lucide-icons/tree/2.0.58"
+                "source": "https://github.com/mallardduck/blade-lucide-icons/tree/2.0.60"
             },
-            "time": "2026-12-03T23:30:47+00:00"
+            "time": "2026-12-08T09:39:31+00:00"
         },
         {
             "name": "monolog/monolog",
@@ -5772,16 +5772,16 @@
         },
         {
             "name": "pbmedia/laravel-ffmpeg",
-            "version": "9.0.7",
+            "version": "9.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/protonemedia/laravel-ffmpeg.git",
-                "reference": "75ff669886fb42a0aad421143fafb1928a90895b"
+                "reference": "d6f298980e28cc765af3cf5a7791b93def3f602f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/protonemedia/laravel-ffmpeg/zipball/75ff669886fb42a0aad421143fafb1928a90895b",
-                "reference": "75ff669886fb42a0aad421143fafb1928a90895b",
+                "url": "https://api.github.com/repos/protonemedia/laravel-ffmpeg/zipball/d6f298980e28cc765af3cf5a7791b93def3f602f",
+                "reference": "d6f298980e28cc765af3cf5a7791b93def3f602f",
                 "shasum": ""
             },
             "require": {
@@ -5802,6 +5802,7 @@
                 "mockery/mockery": "^1.4.4",
                 "nesbot/carbon": "^2.66|^3.0",
                 "orchestra/testbench": "^11.0",
+                "phpstan/phpstan": "<2.4",
                 "phpunit/phpunit": "^11.5.3|^12.5.12",
                 "rector/rector": "^2.3"
             },
@@ -5847,7 +5848,7 @@
             ],
             "support": {
                 "issues": "https://github.com/protonemedia/laravel-ffmpeg/issues",
-                "source": "https://github.com/protonemedia/laravel-ffmpeg/tree/9.0.7"
+                "source": "https://github.com/protonemedia/laravel-ffmpeg/tree/9.1.0"
             },
             "funding": [
                 {
@@ -5855,7 +5856,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-26T14:34:13+00:00"
+            "time": "2026-12-04T20:10:35+00:00"
         },
         {
             "name": "phpoption/phpoption",
@@ -7473,16 +7474,16 @@
         },
         {
             "name": "spatie/laravel-backup",
-            "version": "10.5.1",
+            "version": "10.5.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-backup.git",
-                "reference": "55643706ab366c91263dd8b57031055c48645a87"
+                "reference": "fdfe993ac21a50caa63b54286003188344e536ab"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-backup/zipball/55643706ab366c91263dd8b57031055c48645a87",
-                "reference": "55643706ab366c91263dd8b57031055c48645a87",
+                "url": "https://api.github.com/repos/spatie/laravel-backup/zipball/fdfe993ac21a50caa63b54286003188344e536ab",
+                "reference": "fdfe993ac21a50caa63b54286003188344e536ab",
                 "shasum": ""
             },
             "require": {
@@ -7557,7 +7558,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/laravel-backup/issues",
-                "source": "https://github.com/spatie/laravel-backup/tree/10.5.1"
+                "source": "https://github.com/spatie/laravel-backup/tree/10.5.2"
             },
             "funding": [
                 {
@@ -7569,7 +7570,7 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-11-30T14:47:04+00:00"
+            "time": "2026-12-09T08:47:59+00:00"
         },
         {
             "name": "spatie/laravel-package-tools",
@@ -8624,16 +8625,16 @@
         },
         {
             "name": "symfony/html-sanitizer",
-            "version": "v8.2.0",
+            "version": "v8.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/html-sanitizer.git",
-                "reference": "4940c3127e1c353df0e87decce41ec604623dbf8"
+                "reference": "0476ee099b84b62dfe8feddb987cff04784a93f0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/html-sanitizer/zipball/4940c3127e1c353df0e87decce41ec604623dbf8",
-                "reference": "4940c3127e1c353df0e87decce41ec604623dbf8",
+                "url": "https://api.github.com/repos/symfony/html-sanitizer/zipball/0476ee099b84b62dfe8feddb987cff04784a93f0",
+                "reference": "0476ee099b84b62dfe8feddb987cff04784a93f0",
                 "shasum": ""
             },
             "require": {
@@ -8680,7 +8681,7 @@
                 "sanitizer"
             ],
             "support": {
-                "source": "https://github.com/symfony/html-sanitizer/tree/v8.2.0"
+                "source": "https://github.com/symfony/html-sanitizer/tree/v8.2.1"
             },
             "funding": [
                 {
@@ -8700,7 +8701,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-27T13:28:56+00:00"
+            "time": "2026-12-10T11:05:09+00:00"
         },
         {
             "name": "symfony/http-foundation",
