@@ -27,4 +27,9 @@ return [
         'light' => 'Light',
         'dark' => 'Dark',
     ],
+    'compilation-publish-clip-action' => [
+        'none' => 'None',
+        'move' => 'Move',
+        'remove' => 'Remove',
+    ]
 ];
