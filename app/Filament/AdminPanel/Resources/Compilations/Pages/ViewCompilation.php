@@ -6,6 +6,7 @@ namespace App\Filament\AdminPanel\Resources\Compilations\Pages;
 
 use App\Enums\Filament\LucideIcon;
 use App\Filament\AdminPanel\Actions\Management\GenerateTopOverlayAction;
+use App\Filament\AdminPanel\Resources\Compilations\Actions\PublishAction;
 use App\Filament\AdminPanel\Resources\Compilations\CompilationResource;
 use App\Jobs\Discord\Compilation\Status\DeleteCompilationStatusWebhookJob;
 use App\Models\Clip;
