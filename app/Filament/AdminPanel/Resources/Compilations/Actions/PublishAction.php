@@ -57,7 +57,7 @@ class PublishAction extends Action
                                 CompilationClipClaimStatus::Pending->value => $this->getClipCountForStatus($compilation, CompilationClipClaimStatus::Pending),
                                 CompilationClipClaimStatus::InProgress->value => $this->getClipCountForStatus($compilation, CompilationClipClaimStatus::InProgress),
                             ])
-                            ->hidden(fn(Get $get) => !$get('clip_action') || $get('clip_action') == CompilationPublishClipAction::None)
+                            ->hidden(fn(Get $get): bool => !$get('clip_action') || $get('clip_action') == CompilationPublishClipAction::None)
                             ->required(),
                         Select::make('move_compilation_id')
                             ->label('Compilation')
@@ -70,7 +70,7 @@ class PublishAction extends Action
                                     ->whereNot('compilations.user_id', auth()->id()))
                                 ->pluck('title', 'id'))
                             ->preload()
-                            ->hidden(fn(Get $get) => $get('clip_action') != CompilationPublishClipAction::Move)
+                            ->hidden(fn(Get $get): bool => $get('clip_action') != CompilationPublishClipAction::Move)
                             ->required(),
                     ]),
                 Step::make("Summary")
@@ -90,7 +90,7 @@ class PublishAction extends Action
                                 CompilationClipClaimStatus::Pending->value => $this->getClipCountForStatus($compilation, CompilationClipClaimStatus::Pending),
                                 CompilationClipClaimStatus::InProgress->value => $this->getClipCountForStatus($compilation, CompilationClipClaimStatus::InProgress),
                             ])
-                            ->hidden(fn(Get $get) => !$get('clip_action') || $get('clip_action') == CompilationPublishClipAction::None)
+                            ->hidden(fn(Get $get): bool => !$get('clip_action') || $get('clip_action') == CompilationPublishClipAction::None)
                             ->disabled(),
                         Select::make('move_compilation_id')
                             ->label('Compilation')
@@ -103,13 +103,13 @@ class PublishAction extends Action
                                     ->whereNot('compilations.user_id', auth()->id()))
                                 ->pluck('title', 'id'))
                             ->preload()
-                            ->hidden(fn(Get $get) => $get('clip_action') != CompilationPublishClipAction::Move)
+                            ->hidden(fn(Get $get): bool => $get('clip_action') != CompilationPublishClipAction::Move)
                             ->disabled(),
                     ]),
             ])
             ->authorize(fn(Compilation $record): bool => auth()->user()->can('update', $record))
             ->fillForm(fn(Compilation $record): array => $record->attributesToArray())
-            ->action(function (array $data, Compilation $compilation) {
+            ->action(function (array $data, Compilation $compilation): void {
 
                 $compilationClips = CompilationClip::query()
                     ->where("compilation_id", $compilation->id)
@@ -194,7 +194,7 @@ class PublishAction extends Action
         Auditor::make()
             ->event('compilation.clip.moved')
             ->old(['compilation_id' => $compilation->id])
-            ->new(['compilation_id' => (int) $newCompilationId])
+            ->new(['compilation_id' => $newCompilationId])
             ->on($compilation)
             ->save();
     }
