@@ -13,7 +13,6 @@ use App\Models\Clip\Compilation;
 use App\Models\Clip\CompilationClip;
 use App\Support\Audit\Auditor;
 use Filament\Actions\Action;
-use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\CheckboxList;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
@@ -48,7 +47,9 @@ class PublishAction extends Action
                     ->live()
                     ->schema([
                         Select::make("clip_action")
+                            ->native(false)
                             ->options(CompilationPublishClipAction::class)
+                            ->enum(CompilationPublishClipAction::class)
                             ->default("move")
                             ->required(),
                         CheckboxList::make("effected_clip_status")
@@ -79,7 +80,9 @@ class PublishAction extends Action
                             ->readOnly()
                             ->disabled(),
                         Select::make("clip_action")
+                            ->native(false)
                             ->options(CompilationPublishClipAction::class)
+                            ->enum(CompilationPublishClipAction::class)
                             ->default("move")
                             ->disabled(),
                         CheckboxList::make("effected_clip_status")
