@@ -31,5 +31,5 @@ return [
         'none' => 'None',
         'move' => 'Move',
         'remove' => 'Remove',
-    ]
+    ],
 ];

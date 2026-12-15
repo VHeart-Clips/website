@@ -11,20 +11,20 @@ use Filament\Support\Contracts\HasIcon;
 use Filament\Support\Contracts\HasLabel;
 use Illuminate\Contracts\Support\Htmlable;
 
-enum CompilationPublishClipAction: string implements HasLabel, HasColor, HasIcon
+enum CompilationPublishClipAction: string implements HasColor, HasIcon, HasLabel
 {
     use HasTranslatedLabel;
 
-    case None = "none";
-    case Move = "move";
-    case Remove = "remove";
+    case None = 'none';
+    case Move = 'move';
+    case Remove = 'remove';
 
     public function getColor(): string|array|null
     {
         return match ($this) {
-            CompilationPublishClipAction::None => "gray",
-            CompilationPublishClipAction::Move => "warning",
-            CompilationPublishClipAction::Remove => "danger",
+            CompilationPublishClipAction::None => 'gray',
+            CompilationPublishClipAction::Move => 'warning',
+            CompilationPublishClipAction::Remove => 'danger',
         };
     }
 

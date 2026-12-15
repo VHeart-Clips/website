@@ -8,7 +8,6 @@ use App\Enums\Clips\CompilationClipClaimStatus;
 use App\Enums\Clips\CompilationStatus;
 use App\Enums\Filament\CompilationPublishClipAction;
 use App\Enums\Filament\LucideIcon;
-use App\Models\Clip;
 use App\Models\Clip\Compilation;
 use App\Models\Clip\CompilationClip;
 use App\Support\Audit\Auditor;
@@ -25,13 +24,12 @@ use Illuminate\Support\Facades\Log;
 
 class PublishAction extends Action
 {
-
     public function setUp(): void
     {
         parent::setUp();
-        $this->label("Publish")
+        $this->label('Publish')
             ->icon(LucideIcon::Upload)->steps([
-                Step::make("Youtube Link")
+                Step::make('Youtube Link')
                     ->icon(LucideIcon::MonitorPlay)
                     ->schema([
                         TextInput::make('youtube_url')
@@ -42,77 +40,77 @@ class PublishAction extends Action
                             ->maxLength(255)
                             ->required(),
                     ]),
-                Step::make("Clips")
+                Step::make('Clips')
                     ->icon(LucideIcon::Film)
                     ->live()
                     ->schema([
-                        Select::make("clip_action")
+                        Select::make('clip_action')
                             ->native(false)
                             ->options(CompilationPublishClipAction::class)
                             ->enum(CompilationPublishClipAction::class)
-                            ->default("move")
+                            ->default('move')
                             ->required(),
-                        CheckboxList::make("effected_clip_status")
-                            ->options(fn(Compilation $compilation): array => [
+                        CheckboxList::make('effected_clip_status')
+                            ->options(fn (Compilation $compilation): array => [
                                 CompilationClipClaimStatus::Pending->value => $this->getClipCountForStatus($compilation, CompilationClipClaimStatus::Pending),
                                 CompilationClipClaimStatus::InProgress->value => $this->getClipCountForStatus($compilation, CompilationClipClaimStatus::InProgress),
                             ])
-                            ->hidden(fn(Get $get): bool => !$get('clip_action') || $get('clip_action') == CompilationPublishClipAction::None)
+                            ->hidden(fn (Get $get): bool => ! $get('clip_action') || $get('clip_action') === CompilationPublishClipAction::None)
                             ->required(),
                         Select::make('move_compilation_id')
                             ->label('Compilation')
                             ->searchable()
-                            ->options(fn(Compilation $record) => Clip\Compilation::query()
+                            ->options(fn (Compilation $record) => Compilation::query()
                                 ->latest()
                                 ->whereNot('id', $record->id)
                                 ->whereNotIn('compilations.status', CompilationStatus::getVoteDisabledCases())
-                                ->whereNot(fn(Builder $builder): Builder => $builder->where('compilations.status', CompilationStatus::Internal)
+                                ->whereNot(fn (Builder $builder): Builder => $builder->where('compilations.status', CompilationStatus::Internal)
                                     ->whereNot('compilations.user_id', auth()->id()))
                                 ->pluck('title', 'id'))
                             ->preload()
-                            ->hidden(fn(Get $get): bool => $get('clip_action') != CompilationPublishClipAction::Move)
+                            ->hidden(fn (Get $get): bool => $get('clip_action') !== CompilationPublishClipAction::Move)
                             ->required(),
                     ]),
-                Step::make("Summary")
+                Step::make('Summary')
                     ->icon(LucideIcon::FileText)
                     ->schema([
-                        TextInput::make("youtube_url")
+                        TextInput::make('youtube_url')
                             ->readOnly()
                             ->disabled(),
-                        Select::make("clip_action")
+                        Select::make('clip_action')
                             ->native(false)
                             ->options(CompilationPublishClipAction::class)
                             ->enum(CompilationPublishClipAction::class)
-                            ->default("move")
+                            ->default('move')
                             ->disabled(),
-                        CheckboxList::make("effected_clip_status")
-                            ->options(fn(Compilation $compilation): array => [
+                        CheckboxList::make('effected_clip_status')
+                            ->options(fn (Compilation $compilation): array => [
                                 CompilationClipClaimStatus::Pending->value => $this->getClipCountForStatus($compilation, CompilationClipClaimStatus::Pending),
                                 CompilationClipClaimStatus::InProgress->value => $this->getClipCountForStatus($compilation, CompilationClipClaimStatus::InProgress),
                             ])
-                            ->hidden(fn(Get $get): bool => !$get('clip_action') || $get('clip_action') == CompilationPublishClipAction::None)
+                            ->hidden(fn (Get $get): bool => ! $get('clip_action') || $get('clip_action') === CompilationPublishClipAction::None)
                             ->disabled(),
                         Select::make('move_compilation_id')
                             ->label('Compilation')
                             ->searchable()
-                            ->options(fn(Compilation $record) => Clip\Compilation::query()
+                            ->options(fn (Compilation $record) => Compilation::query()
                                 ->latest()
                                 ->whereNot('id', $record->id)
                                 ->whereNotIn('compilations.status', CompilationStatus::getVoteDisabledCases())
-                                ->whereNot(fn(Builder $builder): Builder => $builder->where('compilations.status', CompilationStatus::Internal)
+                                ->whereNot(fn (Builder $builder): Builder => $builder->where('compilations.status', CompilationStatus::Internal)
                                     ->whereNot('compilations.user_id', auth()->id()))
                                 ->pluck('title', 'id'))
                             ->preload()
-                            ->hidden(fn(Get $get): bool => $get('clip_action') != CompilationPublishClipAction::Move)
+                            ->hidden(fn (Get $get): bool => $get('clip_action') !== CompilationPublishClipAction::Move)
                             ->disabled(),
                     ]),
             ])
-            ->authorize(fn(Compilation $record): bool => auth()->user()->can('update', $record))
-            ->fillForm(fn(Compilation $record): array => $record->attributesToArray())
+            ->authorize(fn (Compilation $record): bool => auth()->user()->can('update', $record))
+            ->fillForm(fn (Compilation $record): array => $record->attributesToArray())
             ->action(function (array $data, Compilation $compilation): void {
 
                 $compilationClips = CompilationClip::query()
-                    ->where("compilation_id", $compilation->id)
+                    ->where('compilation_id', $compilation->id)
                     ->whereIn('claim_status', $data['effected_clip_status'])
                     ->with('clip')
                     ->get();
@@ -133,23 +131,22 @@ class PublishAction extends Action
                     }
 
                     $compilation->update([
-                        "youtube_url" => $data['youtube_url'],
-                        "status" =>  CompilationStatus::Published
+                        'youtube_url' => $data['youtube_url'],
+                        'status' => CompilationStatus::Published,
                     ]);
                 });
-            })->successNotificationTitle("Compilation Published");
+            })->successNotificationTitle('Compilation Published');
     }
 
     private function getClipCountForStatus(Compilation $compilation, CompilationClipClaimStatus $compilationClipClaimStatus): string
     {
-        $compilationClipClaimStatusCount = once(fn(): int => CompilationClip::query()
-            ->where("compilation_id", $compilation->id)
+        $compilationClipClaimStatusCount = once(fn (): int => CompilationClip::query()
+            ->where('compilation_id', $compilation->id)
             ->where('claim_status', $compilationClipClaimStatus)
             ->count());
 
-        return $compilationClipClaimStatus->getLabel() . " (Affect $compilationClipClaimStatusCount)";
+        return $compilationClipClaimStatus->getLabel()." (Affect $compilationClipClaimStatusCount)";
     }
-
 
     private function moveClip(CompilationClip $compilationClip, Compilation $compilation, int $newCompilationId): void
     {
@@ -164,6 +161,7 @@ class PublishAction extends Action
                 ->body("Clip '{$compilationClip->clip->title}' ({$compilationClip->clip->id}) was not moved. Check manually")
                 ->danger()
                 ->send();
+
             return;
         }
 

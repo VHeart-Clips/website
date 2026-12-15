@@ -64,7 +64,7 @@ class ViewCompilation extends ViewRecord
                             ->extraAttributes(['class' => 'font-mono text-sm']),
                     ]),
                 GenerateTopOverlayAction::make(),
-                PublishAction::make("yura-macht-sein-job-nicht")
+                PublishAction::make('yura-macht-sein-job-nicht'),
             ])
                 ->button()
                 ->label('Für Yura'),
