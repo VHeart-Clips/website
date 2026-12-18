@@ -4749,16 +4749,16 @@
         },
         {
             "name": "mallardduck/blade-lucide-icons",
-            "version": "2.0.60",
+            "version": "2.0.64",
             "source": {
                 "type": "git",
                 "url": "https://github.com/mallardduck/blade-lucide-icons.git",
-                "reference": "583d5746a6c52b3c157bcf9d44cf6906466bcdef"
+                "reference": "7b5a000e48d86becfe768bb3b20ca63b944956a1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/mallardduck/blade-lucide-icons/zipball/583d5746a6c52b3c157bcf9d44cf6906466bcdef",
-                "reference": "583d5746a6c52b3c157bcf9d44cf6906466bcdef",
+                "url": "https://api.github.com/repos/mallardduck/blade-lucide-icons/zipball/7b5a000e48d86becfe768bb3b20ca63b944956a1",
+                "reference": "7b5a000e48d86becfe768bb3b20ca63b944956a1",
                 "shasum": ""
             },
             "require": {
@@ -4803,9 +4803,9 @@
             ],
             "support": {
                 "issues": "https://github.com/mallardduck/blade-lucide-icons/issues",
-                "source": "https://github.com/mallardduck/blade-lucide-icons/tree/2.0.60"
+                "source": "https://github.com/mallardduck/blade-lucide-icons/tree/2.0.64"
             },
-            "time": "2026-12-08T09:39:31+00:00"
+            "time": "2026-12-15T18:05:45+00:00"
         },
         {
             "name": "monolog/monolog",
@@ -5764,16 +5764,16 @@
         },
         {
             "name": "pbmedia/laravel-ffmpeg",
-            "version": "9.1.0",
+            "version": "9.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/protonemedia/laravel-ffmpeg.git",
-                "reference": "d6f298980e28cc765af3cf5a7791b93def3f602f"
+                "reference": "4e302216aff90b396076b085f196c1061f807a3a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/protonemedia/laravel-ffmpeg/zipball/d6f298980e28cc765af3cf5a7791b93def3f602f",
-                "reference": "d6f298980e28cc765af3cf5a7791b93def3f602f",
+                "url": "https://api.github.com/repos/protonemedia/laravel-ffmpeg/zipball/4e302216aff90b396076b085f196c1061f807a3a",
+                "reference": "4e302216aff90b396076b085f196c1061f807a3a",
                 "shasum": ""
             },
             "require": {
@@ -5840,7 +5840,7 @@
             ],
             "support": {
                 "issues": "https://github.com/protonemedia/laravel-ffmpeg/issues",
-                "source": "https://github.com/protonemedia/laravel-ffmpeg/tree/9.1.0"
+                "source": "https://github.com/protonemedia/laravel-ffmpeg/tree/9.2.0"
             },
             "funding": [
                 {
@@ -5848,7 +5848,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-12-04T20:10:35+00:00"
+            "time": "2026-12-12T14:34:32+00:00"
         },
         {
             "name": "phpoption/phpoption",
@@ -7335,16 +7335,16 @@
         },
         {
             "name": "spatie/db-dumper",
-            "version": "4.2.0",
+            "version": "4.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/db-dumper.git",
-                "reference": "df4ae7947ff972602088d01d5c55d9abaa8d345e"
+                "reference": "9a9b59800b9d68ddeee899865f70847c80acae17"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/db-dumper/zipball/df4ae7947ff972602088d01d5c55d9abaa8d345e",
-                "reference": "df4ae7947ff972602088d01d5c55d9abaa8d345e",
+                "url": "https://api.github.com/repos/spatie/db-dumper/zipball/9a9b59800b9d68ddeee899865f70847c80acae17",
+                "reference": "9a9b59800b9d68ddeee899865f70847c80acae17",
                 "shasum": ""
             },
             "require": {
@@ -7383,7 +7383,7 @@
                 "spatie"
             ],
             "support": {
-                "source": "https://github.com/spatie/db-dumper/tree/4.2.0"
+                "source": "https://github.com/spatie/db-dumper/tree/4.2.2"
             },
             "funding": [
                 {
@@ -7395,7 +7395,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-23T14:48:58+00:00"
+            "time": "2026-12-16T12:47:46+00:00"
         },
         {
             "name": "spatie/invade",
@@ -7466,16 +7466,16 @@
         },
         {
             "name": "spatie/laravel-backup",
-            "version": "10.5.2",
+            "version": "10.5.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-backup.git",
-                "reference": "fdfe993ac21a50caa63b54286003188344e536ab"
+                "reference": "a7757fca0df806dd39b97bba2a02b5722c9f31fc"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-backup/zipball/fdfe993ac21a50caa63b54286003188344e536ab",
-                "reference": "fdfe993ac21a50caa63b54286003188344e536ab",
+                "url": "https://api.github.com/repos/spatie/laravel-backup/zipball/a7757fca0df806dd39b97bba2a02b5722c9f31fc",
+                "reference": "a7757fca0df806dd39b97bba2a02b5722c9f31fc",
                 "shasum": ""
             },
             "require": {
@@ -7550,7 +7550,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/laravel-backup/issues",
-                "source": "https://github.com/spatie/laravel-backup/tree/10.5.2"
+                "source": "https://github.com/spatie/laravel-backup/tree/10.5.4"
             },
             "funding": [
                 {
@@ -7562,7 +7562,7 @@
                     "type": "other"
                 }
             ],
-            "time": "2026-12-09T08:47:59+00:00"
+            "time": "2026-12-15T14:46:59+00:00"
         },
         {
             "name": "spatie/laravel-package-tools",
@@ -7702,16 +7702,16 @@
         },
         {
             "name": "spatie/laravel-translatable",
-            "version": "6.15.0",
+            "version": "6.15.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/laravel-translatable.git",
-                "reference": "7d7c3c8f7c67eb13ea4e961261dd7bfdd0cfa68e"
+                "reference": "f511dd08b2edb491fce500e10046e3e7d0416e52"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/laravel-translatable/zipball/7d7c3c8f7c67eb13ea4e961261dd7bfdd0cfa68e",
-                "reference": "7d7c3c8f7c67eb13ea4e961261dd7bfdd0cfa68e",
+                "url": "https://api.github.com/repos/spatie/laravel-translatable/zipball/f511dd08b2edb491fce500e10046e3e7d0416e52",
+                "reference": "f511dd08b2edb491fce500e10046e3e7d0416e52",
                 "shasum": ""
             },
             "require": {
@@ -7774,7 +7774,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/laravel-translatable/issues",
-                "source": "https://github.com/spatie/laravel-translatable/tree/6.15.0"
+                "source": "https://github.com/spatie/laravel-translatable/tree/6.15.1"
             },
             "funding": [
                 {
@@ -7782,7 +7782,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-10-19T00:09:37+00:00"
+            "time": "2026-12-15T11:32:32+00:00"
         },
         {
             "name": "spatie/shiki-php",
@@ -7851,16 +7851,16 @@
         },
         {
             "name": "spatie/temporary-directory",
-            "version": "2.4.0",
+            "version": "2.4.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/spatie/temporary-directory.git",
-                "reference": "32cbb9645b28839cf4f476708e99a2c70e6802c9"
+                "reference": "61dcb6b6d337b5b3d2e8ff0996fa7ed5f13aba11"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/spatie/temporary-directory/zipball/32cbb9645b28839cf4f476708e99a2c70e6802c9",
-                "reference": "32cbb9645b28839cf4f476708e99a2c70e6802c9",
+                "url": "https://api.github.com/repos/spatie/temporary-directory/zipball/61dcb6b6d337b5b3d2e8ff0996fa7ed5f13aba11",
+                "reference": "61dcb6b6d337b5b3d2e8ff0996fa7ed5f13aba11",
                 "shasum": ""
             },
             "require": {
@@ -7896,7 +7896,7 @@
             ],
             "support": {
                 "issues": "https://github.com/spatie/temporary-directory/issues",
-                "source": "https://github.com/spatie/temporary-directory/tree/2.4.0"
+                "source": "https://github.com/spatie/temporary-directory/tree/2.4.1"
             },
             "funding": [
                 {
@@ -7908,7 +7908,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-06-22T07:55:44+00:00"
+            "time": "2026-12-16T10:29:14+00:00"
         },
         {
             "name": "symfony/clock",
