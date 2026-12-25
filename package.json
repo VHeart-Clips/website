@@ -55,7 +55,7 @@
     },
     "optionalDependencies": {
         "@rollup/rollup-linux-x64-gnu": "4.70.1",
-        "@rollup/rollup-win32-x64-msvc": "4.70.1",
+        "@rollup/rollup-win32-x64-msvc": "5.2.1",
         "@tailwindcss/oxide-linux-x64-gnu": "^4.3.3",
         "@tailwindcss/oxide-win32-x64-msvc": "^4.3.3",
         "lightningcss-linux-x64-gnu": "^1.33.0",
